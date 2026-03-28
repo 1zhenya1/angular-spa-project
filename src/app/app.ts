@@ -1,17 +1,10 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CourseCardComponent } from './components/course-card/course-card.component';
+import { TechList } from './features/tech-list/tech-list';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    CommonModule,
-    CourseCardComponent
-  ],
-  templateUrl: './app.html',
-  styleUrls: ['./app.css']
+  imports: [TechList],
+  templateUrl: './app.html'
 })
-export class AppComponent {
-  title = 'tech-project';
-}
+export class AppComponent {}

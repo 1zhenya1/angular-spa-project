@@ -1,20 +1,35 @@
-<div class="card">
+<div class="card" [class.expensive]="item.price > 1000">
 
-  <img [src]="image" class="card-img">
+  @switch (item.status) {
+    @case ('Available') {
+      <span class="green">В наявності</span>
+    }
+    @case ('OutOfStock') {
+      <span class="red">Немає</span>
+    }
+    @case ('PreOrder') {
+      <span class="yellow">Передзамовлення</span>
+    }
+  }
 
-  <h2>{{ title }}</h2>
+  <h2>{{ item.title | uppercase }}</h2>
 
-  <p>{{ description }}</p>
+  <p>{{ item.createdAt | date:'dd.MM.yyyy' }}</p>
 
-  <p><b>Category:</b> {{ category }}</p>
-  <p><b>Price:</b> ${{ price }}</p>
-  <p><b>Date:</b> {{ date }}</p>
-  <p><b>Author:</b> {{ author }}</p>
+  <p>{{ item.description }}</p>
 
-  <div class="tags">
-    <span *ngFor="let tag of tags" class="tag">
-      {{ tag }}
-    </span>
-  </div>
+  <p>{{ item.price | currency }}</p>
+
+  @if (item.isDiscount) {
+    <div>🔥 Акція</div>
+  }
+
+  <p>RAM: {{ item.specs?.ram }}</p>
+
+  @if (item.quantity > 0) {
+    <button (click)="onBtnClick()">Купити</button>
+  } @else {
+    <button disabled>Немає</button>
+  }
 
 </div>
