@@ -1,7 +1,8 @@
 <div class="grid">
-
   @for (item of items; track item.id) {
-    <tech-card [item]="item"></tech-card>
+    <app-course-card
+      [item]="item"
+      (cardClick)="handleCardAction($event)">
+    </app-course-card>
   }
-
 </div>

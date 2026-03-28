@@ -1,46 +1,37 @@
-import { TechItem, TechCategory } from './models/tech-item';
+import { Product, Status } from './product.model';
 
-export const TECH_ITEMS: TechItem[] = [
+export const PRODUCTS: Product[] = [
   {
-    id: 1,
-    title: 'Artificial Intelligence',
-    description: 'Machine learning and neural networks.',
-    imageUrl: 'https://picsum.photos/400/200?1',
-    price: 199,
-    releaseDate: new Date(2024, 5, 12),
-    category: TechCategory.AI,
-    tags: ['AI', 'ML', 'Future'],
-    author: {
-      name: 'OpenAI',
-      company: 'Tech Corp'
-    }
+    id: '1',
+    title: 'Angular Course',
+    description: 'Learn Angular',
+    price: 1200,
+    createdAt: new Date(),
+    status: Status.Available,
+    isDiscount: true,
+    quantity: 5,
+    specs: { ram: '8GB' }
   },
   {
-    id: 2,
-    title: 'Angular Framework',
-    description: 'Modern frontend framework.',
-    imageUrl: 'https://picsum.photos/400/200?2',
-    price: 99,
-    releaseDate: new Date(2023, 10, 5),
-    category: TechCategory.Web,
-    tags: ['Angular', 'Frontend'],
-    author: {
-      name: 'Google',
-      company: 'Google'
-    }
+    id: '2',
+    title: 'React Course',
+    description: 'Learn React',
+    price: 800,
+    createdAt: new Date(),
+    status: Status.OutOfStock,
+    isDiscount: false,
+    quantity: 0,
+    specs: null as any
   },
   {
-    id: 3,
-    title: 'Cloud Computing',
-    description: 'Scalable infrastructure.',
-    imageUrl: 'https://picsum.photos/400/200?3',
-    price: 149,
-    releaseDate: new Date(2022, 3, 20),
-    category: TechCategory.Cloud,
-    tags: ['Cloud', 'AWS'],
-    author: {
-      name: 'Amazon',
-      company: 'AWS'
-    }
+    id: '3',
+    title: 'Vue Course',
+    description: 'Learn Vue',
+    price: 950,
+    createdAt: new Date(),
+    status: Status.PreOrder,
+    isDiscount: true,
+    quantity: 3,
+    specs: { ram: '16GB' }
   }
 ];

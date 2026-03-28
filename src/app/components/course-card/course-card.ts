@@ -1,20 +1,21 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Product } from '../../shared/product.model';
+import { UpperCasePipe, DatePipe, CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-course-card',
   standalone: true,
-  templateUrl: './course-card.component.html',
-  styleUrls: ['./course-card.component.css']
+  imports: [UpperCasePipe, DatePipe, CurrencyPipe],
+  templateUrl: './course-card.html',
+  styleUrls: ['./course-card.css']
 })
-export class CourseCardComponent {
+export class CourseCard {
 
-  @Input() title!: string;
-  @Input() description!: string;
-  @Input() category!: string;
-  @Input() price!: number;
-  @Input() date!: string;
-  @Input() author!: string;
-  @Input() image!: string;
-  @Input() tags!: string[];
+  @Input({ required: true }) item!: Product;
 
+  @Output() cardClick = new EventEmitter<string>();
+
+  onBtnClick() {
+    this.cardClick.emit(this.item.id);
+  }
 }
