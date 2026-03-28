@@ -1,0 +1,20 @@
+<div class="card">
+
+  <img [src]="image" class="card-img">
+
+  <h2>{{ title }}</h2>
+
+  <p>{{ description }}</p>
+
+  <p><b>Category:</b> {{ category }}</p>
+  <p><b>Price:</b> ${{ price }}</p>
+  <p><b>Date:</b> {{ date }}</p>
+  <p><b>Author:</b> {{ author }}</p>
+
+  <div class="tags">
+    <span *ngFor="let tag of tags" class="tag">
+      {{ tag }}
+    </span>
+  </div>
+
+</div>

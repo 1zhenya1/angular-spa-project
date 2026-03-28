@@ -1,0 +1,25 @@
+
+
+<img [src]="item.imageUrl">
+
+<h3>{{ item.title | uppercase }}</h3>
+
+<p>{{ item.description }}</p>
+
+<p><b>Category:</b> {{ item.category }}</p>
+
+<p><b>Price:</b> {{ item.price | currency:'USD' }}</p>
+
+<p><b>Date:</b> {{ item.releaseDate | date:'dd.MM.yyyy' }}</p>
+
+<p>
+  <b>Author:</b>
+  {{ item.author.name }} ({{ item.author.company }})
+</p>
+
+<div>
+  @for (tag of item.tags; track tag) {
+    <span class="tag">{{ tag }}</span>
+  }
+</div>
+
