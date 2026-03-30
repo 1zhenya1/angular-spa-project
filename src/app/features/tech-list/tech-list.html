@@ -4,9 +4,15 @@
   (input)="onSearch($event.target.value)"
 />
 
-<div *ngFor="let item of allProducts">
-  <app-course-card
-    [data]="item"
-    (action)="handleCardAction(item.id)">
-  </app-course-card>
+<div *ngIf="!(products$ | async)">
+  <p>Завантаження...</p>
+</div>
+
+<div *ngIf="products$ | async as products">
+  <div *ngFor="let item of products">
+    <app-course-card
+      [data]="item"
+      (action)="handleCardAction(item.id)">
+    </app-course-card>
+  </div>
 </div>

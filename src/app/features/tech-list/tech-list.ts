@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Observable } from 'rxjs';
 import { ProductService } from '../../services/product';
 import { CourseCardComponent } from '../../components/course-card/course-card';
 
@@ -12,24 +13,20 @@ import { CourseCardComponent } from '../../components/course-card/course-card';
 })
 export class TechListComponent implements OnInit {
 
-  allProducts: any[] = [];
+  products$!: Observable<any[]>;
 
   constructor(private productService: ProductService) {}
 
   ngOnInit() {
-    this.loadProducts();
-  }
-
-  loadProducts() {
-    this.allProducts = this.productService.getAll();
+    this.products$ = this.productService.items$;
+    this.productService.init(); // завантаження
   }
 
   handleCardAction(id: number) {
     this.productService.deleteItem(id);
-    this.loadProducts();
   }
 
   onSearch(value: string) {
-    this.allProducts = this.productService.filterItems(value);
+    this.productService.updateFilter(value);
   }
 }
