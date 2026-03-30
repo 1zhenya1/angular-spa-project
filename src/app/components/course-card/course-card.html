@@ -1,35 +1,6 @@
-<div class="card" [class.expensive]="item.price > 1000">
+<div>
+  <h3>{{ data.name }}</h3>
+  <p>{{ data.price }} грн</p>
 
-  @switch (item.status) {
-    @case ('Available') {
-      <span class="green">В наявності</span>
-    }
-    @case ('OutOfStock') {
-      <span class="red">Немає</span>
-    }
-    @case ('PreOrder') {
-      <span class="yellow">Передзамовлення</span>
-    }
-  }
-
-  <h2>{{ item.title | uppercase }}</h2>
-
-  <p>{{ item.createdAt | date:'dd.MM.yyyy' }}</p>
-
-  <p>{{ item.description }}</p>
-
-  <p>{{ item.price | currency }}</p>
-
-  @if (item.isDiscount) {
-    <div>🔥 Акція</div>
-  }
-
-  <p>RAM: {{ item.specs?.ram }}</p>
-
-  @if (item.quantity > 0) {
-    <button (click)="onBtnClick()">Купити</button>
-  } @else {
-    <button disabled>Немає</button>
-  }
-
+  <button (click)="onDelete()">Видалити</button>
 </div>

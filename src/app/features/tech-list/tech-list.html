@@ -1,8 +1,12 @@
-<hr>
+<input
+  type="text"
+  placeholder="Пошук..."
+  (input)="onSearch($event.target.value)"
+/>
 
-@for (product of filteredProducts; track product.id) {
-  <div class="card">
-    <h3>{{ product.title }}</h3>
-    <p>Категорія: {{ product.category }}</p>
-  </div>
-}
+<div *ngFor="let item of allProducts">
+  <app-course-card
+    [data]="item"
+    (action)="handleCardAction(item.id)">
+  </app-course-card>
+</div>
