@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
-import { TechListComponent } from './features/tech-list/tech-list';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TechListComponent],
-  template: `<app-tech-list></app-tech-list>`
+  imports: [RouterOutlet],
+  template: `
+    <h1>WORKS</h1>
+    <router-outlet></router-outlet>
+  `
 })
 export class AppComponent {}

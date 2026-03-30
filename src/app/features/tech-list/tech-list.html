@@ -1,18 +1,14 @@
 <input
   type="text"
   placeholder="Пошук..."
-  (input)="onSearch($event.target.value)"
+  (input)="filter($event.target.value)"
 />
 
-<div *ngIf="!(products$ | async)">
-  <p>Завантаження...</p>
-</div>
-
 <div *ngIf="products$ | async as products">
-  <div *ngFor="let item of products">
-    <app-course-card
-      [data]="item"
-      (action)="handleCardAction(item.id)">
-    </app-course-card>
-  </div>
+
+  <app-course-card
+    *ngFor="let item of products"
+    [data]="item">
+  </app-course-card>
+
 </div>
