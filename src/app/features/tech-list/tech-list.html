@@ -1,8 +1,8 @@
-<div class="grid">
-  @for (item of items; track item.id) {
-    <app-course-card
-      [item]="item"
-      (cardClick)="handleCardAction($event)">
-    </app-course-card>
-  }
-</div>
+<hr>
+
+@for (product of filteredProducts; track product.id) {
+  <div class="card">
+    <h3>{{ product.title }}</h3>
+    <p>Категорія: {{ product.category }}</p>
+  </div>
+}
