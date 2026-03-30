@@ -1,17 +1,21 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TechItem } from '../../models/tech-item';
+import { RouterLink } from '@angular/router';
+import { TruncatePipe } from '../../pipes/truncate.pipe';
+import { StatusColorPipe } from '../../pipes/status-color.pipe';
+import { HighlightDirective } from '../../directives/highlight.directive';
 
 @Component({
-  selector: 'tech-card',
+  selector: 'app-tech-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [
+    RouterLink, // 🔥 ВАЖЛИВО
+    TruncatePipe,
+    StatusColorPipe,
+    HighlightDirective
+  ],
   templateUrl: './tech-card.html',
-  styleUrl: './tech-card.css'
+  styleUrls: ['./tech-card.css']
 })
 export class TechCardComponent {
-
-  @Input({ required: true })
-  item!: TechItem;
-
+  @Input() item: any;
 }

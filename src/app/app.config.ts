@@ -1,9 +1,12 @@
-import { ApplicationConfig } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
-import { routes } from './app.routes';
+import { provideRouter } from '@angular/router';
+import { TechListComponent } from './features/tech-list/tech-list';
+import { ProductDetailsComponent } from './features/product-details/product-details';
 
-export const appConfig: ApplicationConfig = {
+export const appConfig = {
   providers: [
-    provideRouter(routes, withComponentInputBinding())
+    provideRouter([
+      { path: '', component: TechListComponent },
+      { path: 'product/:name', component: ProductDetailsComponent }
+    ])
   ]
 };

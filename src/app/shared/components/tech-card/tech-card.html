@@ -1,25 +1,24 @@
+<div class="card" [appHighlight]="'#e0f7fa'">
 
+  <h2>{{ item.name }}</h2>
 
-<img [src]="item.imageUrl">
+  <p>
+    {{ item.description | truncate:60 }}
+  </p>
 
-<h3>{{ item.title | uppercase }}</h3>
+  <p>{{ item.price }} грн</p>
 
-<p>{{ item.description }}</p>
+  <span
+    style="padding:5px 10px; color:white; border-radius:5px;"
+    [style.backgroundColor]="item.status | statusColor"
+  >
+    {{ item.status }}
+  </span>
 
-<p><b>Category:</b> {{ item.category }}</p>
+  <br><br>
 
-<p><b>Price:</b> {{ item.price | currency:'USD' }}</p>
+  <a [routerLink]="['/product', item.name]">
+    Детальніше
+  </a>
 
-<p><b>Date:</b> {{ item.releaseDate | date:'dd.MM.yyyy' }}</p>
-
-<p>
-  <b>Author:</b>
-  {{ item.author.name }} ({{ item.author.company }})
-</p>
-
-<div>
-  @for (tag of item.tags; track tag) {
-    <span class="tag">{{ tag }}</span>
-  }
 </div>
-

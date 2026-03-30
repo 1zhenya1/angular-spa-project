@@ -1,32 +1,29 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductService, Item } from '../../services/product';
-import { Observable } from 'rxjs';
-import { CourseCardComponent } from '../../components/course-card/course-card';
+import { TechCardComponent } from '../../shared/components/tech-card/tech-card';
 
 @Component({
   selector: 'app-tech-list',
   standalone: true,
-  imports: [CommonModule, CourseCardComponent],
+  imports: [CommonModule, TechCardComponent],
   templateUrl: './tech-list.html',
   styleUrls: ['./tech-list.css']
 })
-export class TechListComponent implements OnInit {
+export class TechListComponent {
 
-  products$!: Observable<Item[]>;
+  items = [
+    {
+      name: 'Laptop',
+      description: 'Це дуже потужний ноутбук для роботи та ігор, який має багато функцій і можливостей...',
+      price: 25000,
+      status: 'InStock'
+    },
+    {
+      name: 'Phone',
+      description: 'Сучасний смартфон з гарною камерою та швидкою роботою...',
+      price: 15000,
+      status: 'Limited'
+    }
+  ];
 
-  constructor(private productService: ProductService) {}
-
-  ngOnInit(): void {
-    this.products$ = this.productService.items$;
-    this.productService.init();
-  }
-
-  delete(id: number) {
-    this.productService.deleteItem(id);
-  }
-
-  filter(value: string) {
-    this.productService.updateFilter(value);
-  }
 }

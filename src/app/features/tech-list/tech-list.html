@@ -1,14 +1,10 @@
-<input
-  type="text"
-  placeholder="Пошук..."
-  (input)="filter($event.target.value)"
-/>
+<h1>WORKS</h1>
 
-<div *ngIf="products$ | async as products">
+<input type="text" placeholder="Пошук..." />
 
-  <app-course-card
-    *ngFor="let item of products"
-    [data]="item">
-  </app-course-card>
+<br><br>
 
-</div>
+<app-tech-card
+  *ngFor="let item of items"
+  [item]="item">
+</app-tech-card>
